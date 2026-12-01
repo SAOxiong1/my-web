@@ -172,7 +172,7 @@
     .result-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
     .result-heading h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); letter-spacing: -.04em; }
     .result-wrap { position: relative; }
-    .card-frog { position: absolute; z-index: 2; top: -56px; right: 40px; width: 76px; height: auto; pointer-events: none; filter: drop-shadow(0 6px 5px rgb(40 42 28 / 14%)); }
+    .card-frog { position: absolute; z-index: 2; top: -56px; right: 40px; width: 76px; height: auto; object-fit: contain; pointer-events: none; filter: drop-shadow(0 6px 5px rgb(40 42 28 / 14%)); }
     .card-frog.is-popping { animation: frog-pop .6s ease-out 1; }
 
     .recipe-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); overflow: hidden; border: 1px solid var(--line-soft); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow); animation: recipe-arrive .5s cubic-bezier(.2, .75, .2, 1) both; }
@@ -554,8 +554,8 @@
     }
     .primary-button:hover:not(:disabled) { background: #b44e39; }
     .spin-status { color: #bbae99; }
-    .wheel-area { --wheel-size: 390px; display: flex; align-items: center; justify-content: center; gap: 0; filter: drop-shadow(0 18px 20px rgb(0 0 0 / 45%)); }
-    .wheel-stage { position: relative; z-index: 2; }
+    .wheel-area { --wheel-size: 390px; display: flex; align-items: center; justify-content: center; gap: 0; filter: none; }
+    .wheel-stage { position: relative; z-index: 2; filter: drop-shadow(0 18px 20px rgb(0 0 0 / 45%)); }
     .food-wheel {
       border: 9px solid #d4c5a5;
       background: conic-gradient(from -22.5deg, #a85b3d 0 45deg, #6d7755 45deg 90deg, #c28d4b 90deg 135deg, #596b67 135deg 180deg, #9c623f 180deg 225deg, #6d6258 225deg 270deg, #bd6a46 270deg 315deg, #6f7955 315deg 360deg);
@@ -685,7 +685,7 @@
     /* ---------- 转盘揭晓：西部悬赏海报 ---------- */
     .spin-reveal {
       position: fixed;
-      z-index: 100;
+      z-index: 920;
       inset: 0;
       display: grid;
       place-items: center;
@@ -748,7 +748,7 @@
     .bounty-rule i { width: 7px; height: 7px; border: 1px solid #765637; rotate: 45deg; }
     .bounty-wanted { margin: 0; color: #35251a; font-family: Impact, "Rockwell Extra Bold", Georgia, serif; font-size: clamp(48px, 13vw, 76px); font-weight: 900; letter-spacing: .06em; line-height: 1; text-shadow: 1px 1px rgb(255 249 228 / 45%); }
     .bounty-caption { margin: 7px 0 14px; color: #6c3527; font-size: 14px; font-weight: 700; letter-spacing: .28em; }
-    .bounty-art { width: 100%; height: 144px; overflow: hidden; border: 1px solid #735a3a; background: linear-gradient(#8c7652, #c5a876); box-shadow: inset 0 0 18px rgb(36 25 14 / 25%); }
+    .bounty-art { position: relative; width: 100%; height: 196px; overflow: hidden; border: 1px solid #735a3a; background: linear-gradient(#8c7652, #c5a876); box-shadow: inset 0 0 18px rgb(36 25 14 / 25%); }
     .bounty-art .food-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
     .bounty-art .photo-credit { font-size: 9px; }
     .bounty-poster h2 { margin: 14px 0 2px; color: #302317; font-family: "Rockwell Extra Bold", "Rockwell", Georgia, serif; font-size: clamp(28px, 8vw, 38px); font-weight: 900; line-height: 1.15; text-shadow: 0 1px rgb(255 247 220 / 50%); }
@@ -770,7 +770,7 @@
     @media (max-width: 480px) {
       .spin-reveal { padding: 16px; }
       .bounty-poster { max-height: 94vh; padding: 25px 24px 18px; }
-      .bounty-art { height: 112px; }
+      .bounty-art { height: 160px; }
       .bounty-reward { grid-template-columns: auto 1fr auto; gap: 6px; font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -928,518 +928,652 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    /* ========== 个人主页入口 · 营地食客档案弹窗 · 营地留声机（Variant B · 羊皮纸菜谱卡） ==========
+       统一规范：2px 硬朗微圆角 + 黄铜/铜棕细线画框；羊皮纸卡片仅用于菜谱卡 */
+    :root {
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --brass: #c09a66;
+      --music-lift: 0px;
+      --music-dock-h: 0px;
+    }
     .profile-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 4px 10px 4px 4px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
+      gap: 10px;
+      min-height: 44px;
+      padding: 4px 14px 4px 4px;
+      border: 1px solid #6a5a44;
+      border-radius: 2px;
+      background: #292622;
       color: var(--ink);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
-    .profile-trigger:hover {
-      background: var(--surface-soft);
-      border-color: var(--line);
-    }
-    .profile-trigger:active {
-      transform: scale(0.98);
-    }
-    .profile-trigger-text {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      line-height: 1.25;
-    }
-    .profile-trigger-sub {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
-    }
+    .profile-trigger:hover { border-color: var(--brass); background: #302d29; }
+    .profile-trigger:active { transform: scale(0.98); }
     .profile-avatar {
-      width: 72px;
-      height: 72px;
-      min-width: 72px;
-      max-width: 72px;
-      min-height: 72px;
-      max-height: 72px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fffdf8;
       display: inline-flex;
+      flex: none;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      font-weight: 700;
-      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
       overflow: hidden;
-      border: 2px solid var(--green);
-      box-shadow: 0 2px 8px rgba(24, 34, 28, 0.12);
+      border: 1px solid #b65241;
+      border-radius: 2px;
+      background: var(--green);
+      color: #f5e7c9;
+      font-size: 16px;
+      font-weight: 700;
     }
-    .profile-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-    @media (max-width: 640px) {
-      .profile-avatar {
-        width: 56px;
-        height: 56px;
-        min-width: 56px;
-        max-width: 56px;
-        min-height: 56px;
-        max-height: 56px;
-        font-size: 20px;
-      }
-      .profile-trigger {
-        padding: 4px 14px 4px 4px;
-        gap: 10px;
-        font-size: 14px;
-      }
-    }
+    .profile-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
     .profile-modal {
       position: fixed;
       inset: 0;
       z-index: 900;
-      background: rgba(24, 34, 28, 0.45);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      background: rgb(8 8 8 / 76%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
     }
-    .profile-modal[hidden] {
-      display: none;
-    }
+    .profile-modal[hidden] { display: none; }
     .profile-dialog {
-      width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 24px;
-      box-shadow: 0 24px 48px rgba(20, 30, 24, 0.2);
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      width: 100%;
+      max-width: 1040px;
+      max-height: min(92vh, 980px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 1px solid #3e3428;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgb(228 171 84 / 60%), transparent) top / 100% 1px no-repeat, #1b1917;
+      box-shadow: 0 30px 80px rgb(0 0 0 / 70%), inset 0 0 0 1px rgb(192 154 102 / 8%);
     }
     .profile-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .profile-head h2 {
-      margin: 0;
-      font-size: 20px;
-      color: var(--ink);
-    }
-    .profile-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .profile-close:hover {
-      background: var(--line);
-    }
-    .profile-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 16px;
-      background: var(--surface-soft);
-      border-radius: var(--r-md);
-      border: 1px solid var(--line-soft);
-    }
-    .profile-avatar-row {
-      display: flex;
-      align-items: center;
       gap: 16px;
+      padding: 20px 32px;
+      border-bottom: 1px solid #332a20;
+      background: linear-gradient(180deg, #221f1c, #1b1917);
     }
-    .profile-avatar-lg {
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fffdf8;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
+    .profile-seal {
+      display: grid;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgb(192 154 102 / 50%);
+      border-radius: 2px;
+      background: #141312;
+      color: var(--brass);
+      font-size: 18px;
       font-weight: 700;
-      overflow: hidden;
-      border: 2px solid var(--green);
     }
-    .profile-avatar-lg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-    .profile-avatar-actions {
+    .profile-head-copy { flex: 1; min-width: 0; }
+    .profile-eyebrow {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 4px 8px;
+      margin: 0 0 2px;
+      color: var(--brass);
+      font: 700 10px/1.4 var(--font-mono);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
     }
+    .profile-eyebrow::before { width: 6px; height: 6px; border-radius: 1px; background: var(--green); content: ""; }
+    .profile-eyebrow span { color: #524434; }
+    .profile-eyebrow em { color: #a89c89; font-style: normal; letter-spacing: 0.12em; }
+    .profile-head h2 { margin: 0; color: var(--ink); font-size: 26px; letter-spacing: 0.04em; line-height: 1.25; }
+    /* 弹窗与留声机共用的方形关闭钮 */
+    .profile-close {
+      display: grid;
+      flex: none;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid #4a3f31;
+      border-radius: 2px;
+      background: transparent;
+      color: #a89c89;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .profile-close:hover { border-color: var(--brass); background: #25221d; color: var(--ink); }
+    .profile-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding: 12px 32px;
+      border-bottom: 1px solid #2d251c;
+      background: #161413;
+      color: #a89c89;
+      font-size: 13px;
+    }
+    .profile-strip b { margin-right: 8px; color: var(--green); font-weight: 400; }
+    .profile-link {
+      padding: 4px 0;
+      border: 0;
+      background: none;
+      color: var(--brass);
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .profile-link:hover { color: #e4ab54; }
+
+    .profile-form {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 24px 32px;
+      margin: 28px 32px 0;
+      padding: 24px;
+      border: 1px solid #3b3226;
+      border-radius: 2px;
+      background: #201d1a;
+    }
+    .profile-form-title {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #332b21;
+      color: var(--brass);
+      font: 700 11px/1.4 var(--font-mono);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .profile-form-title i { margin-right: 6px; color: var(--green); font-style: normal; }
+    .profile-avatar-row { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .profile-avatar-frame { padding: 6px; border: 2px dashed #574936; border-radius: 2px; background: #141312; }
+    .profile-avatar-lg {
+      display: grid;
+      width: 104px;
+      height: 104px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #5a4d3b;
+      border-radius: 1px;
+      background: linear-gradient(135deg, #2a2621, #161514);
+      color: var(--ink);
+      font-size: 44px;
+      font-weight: 700;
+    }
+    .profile-avatar-lg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .profile-avatar-actions { display: flex; flex-direction: column; width: 100%; gap: 6px; }
     .profile-avatar-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid #443828;
+      border-radius: 2px;
+      background: #171615;
       color: var(--ink);
       font-size: 13px;
-      font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
     }
-    .profile-avatar-btn:hover {
-      border-color: var(--green);
-      background: var(--green-tint);
-    }
-    .profile-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .profile-field label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-soft);
-    }
-    .profile-field input {
+    .profile-avatar-btn:hover { border-color: var(--brass); background: #25221d; color: var(--brass); }
+    .profile-avatar-btn.is-quiet { border-color: transparent; background: transparent; color: #8a7e6c; font-size: 12px; }
+    .profile-avatar-btn.is-quiet:hover { border-color: #443828; }
+    .profile-fields { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .profile-field { display: flex; flex-direction: column; gap: 6px; }
+    .profile-field label { color: #a89c89; font-size: 13px; font-weight: 600; }
+    .profile-field :is(input, textarea) {
       width: 100%;
-      box-sizing: border-box;
-      padding: 10px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--line);
-      background: var(--card);
+      padding: 10px 14px;
+      border: 1px solid #4a3f31;
+      border-radius: 2px;
+      background: #141312;
       color: var(--ink);
+      font: inherit;
       font-size: 14px;
-      font-family: inherit;
+      line-height: 1.6;
     }
-    .profile-field input:focus {
-      outline: 2px solid var(--focus);
-      border-color: var(--green);
-    }
-    .profile-form-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 4px;
-    }
+    .profile-field textarea { min-height: 68px; resize: none; }
+    .profile-field :is(input, textarea):focus { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 1px; }
+    .profile-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .profile-save-msg { min-height: 1.2em; color: var(--brass); font-size: 13px; font-weight: 600; }
     .profile-save-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 0;
-      background: var(--green);
-      color: #fffdf8;
+      min-height: 44px;
+      padding: 0 26px;
+      border: 1px solid #b65241;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #a94736, #782e27);
+      box-shadow: 0 5px 16px rgb(0 0 0 / 36%), inset 0 1px rgb(255 236 203 / 18%);
+      color: #f5e7c9;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       cursor: pointer;
     }
-    .profile-save-btn:hover {
-      background: var(--green-dark);
-    }
-    .profile-save-msg {
-      font-size: 13px;
-      color: var(--green);
-      font-weight: 500;
-    }
-    .profile-tabs {
-      display: flex;
-      gap: 8px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
-    }
+    .profile-save-btn:hover { background: linear-gradient(90deg, #b44e39, #87342c); }
+    .profile-save-btn:active { transform: translateY(1px); }
+
+    .profile-tabs { display: flex; align-items: flex-end; gap: 8px; margin: 28px 32px 0; border-bottom: 1px solid #3b3226; }
     .profile-tab {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink-soft);
-      font-size: 14px;
-      font-weight: 500;
+      margin-bottom: -1px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 2px 2px 0 0;
+      background: transparent;
+      color: #a89c89;
+      font-size: 13px;
       cursor: pointer;
     }
+    .profile-tab:hover { border-color: #382f24; background: #1a1816; color: var(--ink); }
     .profile-tab[aria-selected="true"] {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fffdf8;
+      border-color: #544634;
+      border-top: 2px solid var(--green);
+      border-bottom-color: #1b1917;
+      background: #1b1917;
+      color: var(--ink);
+      font-weight: 700;
     }
-    .profile-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .profile-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 32px 0; }
     .profile-item {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
+      padding: 16px;
+      border: 2px solid #573f27;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #dfccab, #cbaf83);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 40%);
+      color: #2b1f14;
+      transition: border-color 0.2s ease;
     }
-    .profile-item-main {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-      flex: 1;
+    .profile-item:hover,
+    .profile-item:focus-within { border-color: #a94736; }
+    .profile-item :focus-visible { outline-color: #8a3325; }
+    .profile-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .profile-item-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .profile-tag {
+      padding: 2px 7px;
+      border-radius: 1px;
+      background: #2d1e13;
+      color: #dfccab;
+      font: 700 10px/1.5 var(--font-mono);
+      letter-spacing: 0.06em;
     }
+    .profile-tag.is-spice { background: #8a3325; color: #fff; }
+    .profile-tag.is-mild { background: #2b3a28; color: #d4e8c8; }
+    .profile-item-name { margin: 0; }
     .profile-item-title {
-      background: none;
-      border: 0;
       padding: 0;
+      border: 0;
+      background: none;
+      color: #1e150d;
+      font: 700 17px/1.4 var(--font-serif);
       text-align: left;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
       cursor: pointer;
     }
-    .profile-item-title:hover {
-      color: var(--green);
-      text-decoration: underline;
+    .profile-item-title:hover { color: #8a3325; text-decoration: underline; }
+    .profile-item-desc {
+      display: -webkit-box;
+      margin: 8px 0 0;
+      overflow: hidden;
+      color: #45311e;
+      font-size: 13px;
+      line-height: 1.7;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
-    .profile-item-meta {
-      font-size: 12px;
-      color: var(--muted);
+    .profile-item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgb(128 97 64 / 40%);
     }
+    .profile-item-meta { color: #523d29; font: 700 11px/1.5 var(--font-mono); }
+    .profile-item-open { padding: 4px 0; border: 0; background: none; color: #8a3325; font: 700 13px var(--font-serif); cursor: pointer; }
+    .profile-item-open:hover { color: #42150e; }
     .profile-item-remove {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink-soft);
-      font-size: 12px;
+      display: grid;
+      flex: none;
+      width: 32px;
+      height: 32px;
+      margin: -6px -6px 0 0;
+      place-items: center;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: #5a422d;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .profile-item-remove:hover {
-      border-color: var(--orange-text);
-      color: var(--orange-text);
-    }
-    .profile-empty {
+    .profile-item-remove:hover { background: rgb(87 63 39 / 14%); color: #a94736; }
+    .profile-item-remove .icon { width: 16px; height: 16px; }
+    .profile-add-slot {
+      display: flex;
+      min-height: 176px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 16px;
+      border: 1px dashed #44392b;
+      border-radius: 2px;
+      background: #1b1917;
+      color: var(--ink);
       text-align: center;
-      padding: 28px 12px;
-      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .profile-add-slot:hover { border-color: var(--brass); }
+    .profile-add-plus {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 8px;
+      place-items: center;
+      border: 1px solid rgb(192 154 102 / 50%);
+      border-radius: 2px;
+      color: var(--brass);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .profile-add-slot strong { font-size: 13px; }
+    .profile-add-slot small { color: #8a7e6c; font-size: 12px; }
+    .profile-empty {
+      grid-column: 1 / -1;
+      padding: 36px 12px;
+      border: 1px dashed #44392b;
+      border-radius: 2px;
+      color: #a89c89;
       font-size: 14px;
+      text-align: center;
+    }
+    .profile-empty button { display: block; margin: 12px auto 0; }
+    .profile-total { margin: 20px 32px 0; padding-top: 14px; border-top: 1px solid #30271c; color: #8a7e6c; font-size: 12px; }
+    .profile-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 16px;
+      margin-top: 24px;
+      padding: 12px 32px;
+      border-top: 1px solid #332a20;
+      background: #141312;
+      color: #8a7e6c;
+      font-size: 11px;
+    }
+    .profile-foot span:last-child { color: rgb(192 154 102 / 60%); font-family: var(--font-mono); letter-spacing: 0.12em; }
+
+    @media (max-width: 960px) {
+      .profile-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .profile-modal { padding: 8px; }
+      .profile-dialog { max-height: calc(100dvh - 16px); }
+      .profile-head, .profile-strip, .profile-foot { padding-right: 16px; padding-left: 16px; }
+      .profile-head h2 { font-size: 22px; }
+      .profile-form { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 16px 16px 0; padding: 16px; }
+      .profile-avatar-row { flex-direction: row; align-items: center; gap: 16px; }
+      .profile-avatar-lg { width: 80px; height: 80px; font-size: 34px; }
+      .profile-form-actions { flex-direction: row-reverse; }
+      .profile-save-btn { flex: 1; }
+      .profile-tabs { margin: 20px 16px 0; }
+      .profile-tab { padding: 10px 14px; }
+      .profile-list { grid-template-columns: minmax(0, 1fr); margin: 16px 16px 0; }
+      .profile-total { margin: 16px 16px 0; }
     }
 
-    /* ========== 音乐播放系统 ========== */
+    /* ---------- 营地留声机：底部横向紧凑控制台 ---------- */
     .music-widget {
       position: fixed;
-      right: max(16px, env(safe-area-inset-right, 16px));
-      bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 850;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
+      padding: 0 max(16px, env(safe-area-inset-right)) calc(max(16px, env(safe-area-inset-bottom)) + var(--music-lift)) max(16px, env(safe-area-inset-left));
+      pointer-events: none;
+      transition: padding-bottom 0.25s ease-out;
     }
+    .music-widget > * { pointer-events: auto; }
     .music-panel {
-      width: min(320px, calc(100vw - 32px));
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 16px;
-      box-shadow: 0 18px 40px rgba(24, 34, 28, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-self: center;
+      width: min(1240px, 100%);
+      border: 1px solid #4a3f31;
+      border-radius: 2px;
+      background: rgb(25 23 21 / 96%);
+      box-shadow: 0 18px 44px rgb(0 0 0 / 60%), inset 0 0 0 1px rgb(192 154 102 / 8%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .music-panel[hidden] {
-      display: none;
+    .music-panel[hidden] { display: none; }
+    .music-drawer { display: none; padding: 14px 20px 16px; border-bottom: 1px solid #332a20; }
+    .music-panel.is-drawer-open .music-drawer,
+    .music-panel[data-source="apple"] .music-drawer { display: block; }
+    .music-bar {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(260px, 1.5fr) auto auto;
+      align-items: center;
+      gap: 10px 24px;
+      padding: 10px 20px;
     }
-    .music-panel-head {
+    .music-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .music-disc {
+      display: grid;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgb(192 154 102 / 60%);
+      border-radius: 50%;
+      background: #121110;
+    }
+    .music-disc::before { width: 12px; height: 12px; border-radius: 50%; background: #5f574b; content: ""; }
+    .music-panel.is-playing .music-disc::before { background: var(--green); animation: disc-pulse 1.6s ease-in-out infinite; }
+    @keyframes disc-pulse { 50% { opacity: 0.6; transform: scale(0.72); } }
+    @media (prefers-reduced-motion: reduce) { .music-panel.is-playing .music-disc::before { animation: none; } }
+    .music-meta { min-width: 0; }
+    .music-eyebrow {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
+      color: var(--brass);
+      font: 700 9px/1.5 var(--font-mono);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
     }
-    .music-now {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .music-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .music-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
+    .music-eyebrow em { padding: 0 4px; border: 1px solid #4a3f31; border-radius: 1px; background: #26221d; font-size: 8px; font-style: normal; letter-spacing: 0.08em; }
+    .music-now { overflow: hidden; color: var(--ink); font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .music-sub { overflow: hidden; color: #a89c89; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .music-transport { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+    .music-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .music-btn {
+      display: grid;
       width: 36px;
       height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 14px;
+      place-items: center;
+      border: 1px solid #3e3428;
+      border-radius: 2px;
+      background: transparent;
+      color: #a89c89;
+      font-size: 13px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
-    .music-btn:hover {
-      border-color: var(--green);
-      background: var(--green-tint);
-    }
+    .music-btn:hover { border-color: var(--brass); background: #25221d; color: var(--ink); }
     .music-btn.is-primary {
       width: 44px;
       height: 44px;
-      background: var(--green);
-      border-color: var(--green);
-      color: #fffdf8;
-      font-size: 16px;
+      border-color: #b65241;
+      background: linear-gradient(90deg, #a94736, #782e27);
+      color: #f5e7c9;
+      font-size: 15px;
     }
-    .music-btn.is-primary:hover {
-      background: var(--green-dark);
-    }
-    .music-volume-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .music-volume-row input[type="range"] {
+    .music-btn.is-primary:hover { background: linear-gradient(90deg, #b44e39, #87342c); }
+    @media (pointer: coarse) { .music-btn { width: 44px; height: 44px; } }
+    .music-progress-row { display: flex; align-items: center; gap: 10px; width: 100%; color: #8a7e6c; font: 11px/1 var(--font-mono); }
+    .music-progress-row span { flex: none; min-width: 38px; }
+    .music-progress-row span:first-child { text-align: right; }
+    .music-range {
+      --p: 0%;
       flex: 1;
-      accent-color: var(--green);
+      min-width: 0;
+      height: 18px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
     }
-    .music-playlist {
-      max-height: 150px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
+    .music-range::-webkit-slider-runnable-track {
+      height: 6px;
+      border: 1px solid #3e3428;
+      border-radius: 1px;
+      background: linear-gradient(90deg, #a94736, #e4ab54) 0 / var(--p) 100% no-repeat, #141312;
+    }
+    .music-range::-webkit-slider-thumb { width: 10px; height: 14px; margin-top: -5px; border: 0; border-radius: 1px; background: #e4ab54; -webkit-appearance: none; }
+    .music-range::-moz-range-track { height: 6px; border: 1px solid #3e3428; border-radius: 1px; background: #141312; }
+    .music-range::-moz-range-progress { height: 6px; border-radius: 1px; background: linear-gradient(90deg, #a94736, #e4ab54); }
+    .music-range::-moz-range-thumb { width: 10px; height: 14px; border: 0; border-radius: 1px; background: #e4ab54; }
+    .music-range:disabled { cursor: default; opacity: 0.45; }
+    .music-range:disabled::-webkit-slider-thumb { visibility: hidden; }
+    .music-range:disabled::-moz-range-thumb { visibility: hidden; }
+    .music-aside { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+    .music-volume-row { display: flex; align-items: center; gap: 8px; color: #a89c89; font-size: 12px; }
+    .music-volume-row .music-range { flex: none; width: 88px; }
+    .music-mode-tabs { display: flex; padding: 2px; border: 1px solid #382f24; border-radius: 2px; background: #141312; }
+    .music-mode-tab {
+      min-height: 32px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 1px;
+      background: transparent;
+      color: #8a7e6c;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .music-mode-tab:hover { color: var(--ink); }
+    .music-mode-tab[aria-selected="true"] { border-color: #4a3f31; background: #25221d; color: var(--ink); font-weight: 700; }
+    .music-list-toggle {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      border-top: 1px solid var(--line-soft);
-      padding-top: 10px;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid #443828;
+      border-radius: 2px;
+      background: #1e1c19;
+      color: var(--brass);
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
     }
+    .music-list-toggle:hover,
+    .music-list-toggle[aria-expanded="true"] { border-color: var(--brass); }
+    .music-list-toggle small { color: #8a7e6c; font: 10px var(--font-mono); }
+    /* Apple Music 来源：只保留来源切换，播放/音量/进度由 Apple 内嵌播放器接管 */
+    .music-panel[data-source="apple"] .music-transport,
+    .music-panel[data-source="apple"] .music-volume-row,
+    .music-panel[data-source="apple"] .music-list-toggle { display: none; }
+    .music-panel[data-source="apple"] .music-bar { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .music-drawer-head { margin: 0 0 8px; color: #a89c89; font-size: 12px; letter-spacing: 0.06em; }
+    .music-playlist { display: flex; max-height: 176px; flex-direction: column; gap: 4px; overflow-y: auto; }
     .music-track {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 10px;
-      border-radius: var(--r-sm);
+      min-height: 40px;
+      padding: 0 12px;
       border: 1px solid transparent;
-      background: var(--surface-soft);
-      color: var(--ink);
+      border-radius: 2px;
+      background: transparent;
+      color: #a89c89;
       font-size: 13px;
-      cursor: pointer;
       text-align: left;
+      cursor: pointer;
     }
-    .music-track[aria-current="true"] {
-      border-color: var(--green);
-      background: var(--green-tint);
-      font-weight: 600;
-    }
+    .music-track:hover { background: #201d1a; color: var(--ink); }
+    .music-track[aria-current="true"] { border-color: #544634; background: #221c16; color: var(--ink); font-weight: 700; }
     .music-upload-label {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px dashed var(--green);
-      background: var(--surface-soft);
-      color: var(--green);
+      width: 100%;
+      min-height: 40px;
+      margin-top: 10px;
+      border: 1px dashed #6a5a44;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--brass);
       font-size: 13px;
-      font-weight: 500;
       cursor: pointer;
     }
-    .music-upload-label:hover {
-      background: var(--green-tint);
-    }
+    .music-upload-label:hover { border-color: var(--brass); background: #1e1c19; }
+    .music-apple-wrap[hidden],
+    .music-local-wrap[hidden] { display: none; }
+    .music-apple-frame { display: block; width: 100%; height: 300px; border: 1px solid #3e3428; border-radius: 2px; background: #141312; }
     .music-fab {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid #4a3f31;
+      border-radius: 2px;
+      background: rgb(25 23 21 / 96%);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 45%);
       color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(24, 34, 28, 0.14);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       cursor: pointer;
     }
-    .music-fab:hover {
-      border-color: var(--green);
-      background: var(--green-tint);
+    .music-fab:hover { border-color: var(--brass); background: #25221d; }
+    .music-fab[aria-expanded="true"] { display: none; }
+    .music-dot { width: 8px; height: 8px; border-radius: 50%; background: #6d6355; }
+    .music-dot.is-playing { background: var(--green); box-shadow: 0 0 0 4px rgb(169 71 54 / 25%); }
+    /* 留声机展开时，给页面底部让出空间，避免遮挡页脚 */
+    body.has-music-dock .page-shell { margin-bottom: calc(var(--music-dock-h) + 36px); }
+
+    @media (max-width: 1080px) {
+      .music-bar { grid-template-columns: minmax(0, 1fr) minmax(220px, 1.2fr) auto; }
+      .music-bar .profile-close { grid-column: 3; grid-row: 1; }
+      .music-aside { grid-column: 1 / -1; grid-row: 2; justify-content: flex-end; }
     }
-    .music-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-    .music-dot.is-playing {
-      background: var(--green);
-      box-shadow: 0 0 0 4px rgba(46, 90, 67, 0.2);
-    }
-    .music-mode-tabs {
-      display: flex;
-      gap: 6px;
-    }
-    .music-mode-tab {
-      flex: 1;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink-soft);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .music-mode-tab[aria-selected="true"] {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fffdf8;
-    }
-    .music-apple-wrap[hidden],
-    .music-local-wrap[hidden] {
-      display: none;
-    }
-    .music-apple-frame {
-      width: 100%;
-      height: 300px;
-      border: 0;
-      border-radius: var(--r-md);
-      background: var(--surface-soft);
+    @media (max-width: 760px) {
+      /* 手机：吸底「转起来」栏出现时，留声机整体上移，不再互相遮挡 */
+      body:has(.spin-bar.is-visible) .music-widget { --music-lift: 76px; }
+      .music-widget { padding-right: 8px; padding-left: 8px; }
+      .music-panel { max-height: calc(100dvh - 24px - var(--music-lift)); overflow-y: auto; }
+      .music-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 12px 14px; }
+      .music-bar .profile-close { grid-column: 2; grid-row: 1; }
+      .music-transport { grid-column: 1 / -1; grid-row: 2; }
+      .music-aside { flex-wrap: wrap; grid-column: 1 / -1; grid-row: 3; justify-content: space-between; gap: 10px 12px; }
+      .music-volume-row { flex: 1 1 100%; }
+      .music-volume-row .music-range { flex: 1; width: auto; }
+      .music-panel[data-source="apple"] .music-bar { grid-template-columns: minmax(0, 1fr) auto; }
+      .music-drawer { padding: 12px 14px 14px; }
+      .music-apple-frame { height: 260px; }
+      body.has-music-dock .page-shell { margin-bottom: 0; padding-bottom: calc(var(--music-dock-h) + var(--music-lift) + 100px); }
     }
     .petting-booth {
       position: relative;
@@ -1712,31 +1846,42 @@
   <div class="profile-modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
     <div class="profile-dialog">
       <div class="profile-head">
-        <h2 id="profile-modal-title">个人主页</h2>
+        <span class="profile-seal" aria-hidden="true">食</span>
+        <div class="profile-head-copy">
+          <p class="profile-eyebrow">Campfire Dossier<span>/</span><em>营地食客档案</em></p>
+          <h2 id="profile-modal-title">个人主页</h2>
+        </div>
         <button class="profile-close" id="profile-close" type="button" aria-label="关闭个人主页">×</button>
       </div>
+      <div class="profile-strip">
+        <span><b aria-hidden="true">✦</b>今天吃什么还没定？回到转盘再抽一道。</span>
+        <button class="profile-link" id="profile-go-wheel" type="button">再次摇盘 →</button>
+      </div>
       <form class="profile-form" id="profile-form">
+        <p class="profile-form-title"><i aria-hidden="true">◆</i>Dossier Identity / 食客身份烙印</p>
         <div class="profile-avatar-row">
-          <div class="profile-avatar-lg" id="profile-avatar-preview">食</div>
+          <div class="profile-avatar-frame"><div class="profile-avatar-lg" id="profile-avatar-preview">食</div></div>
           <div class="profile-avatar-actions">
             <label class="profile-avatar-btn">
               <span>上传头像</span>
               <input id="profile-avatar-input" type="file" accept="image/*" hidden>
             </label>
-            <button class="profile-avatar-btn" id="profile-avatar-reset" type="button">恢复默认</button>
+            <button class="profile-avatar-btn is-quiet" id="profile-avatar-reset" type="button">恢复默认</button>
           </div>
         </div>
-        <div class="profile-field">
-          <label for="profile-name-input">我的网名</label>
-          <input id="profile-name-input" type="text" maxlength="20" placeholder="给自己起个好听的网名">
-        </div>
-        <div class="profile-field">
-          <label for="profile-bio-input">个性签名</label>
-          <input id="profile-bio-input" type="text" maxlength="60" placeholder="写一句今天的干饭宣言吧">
-        </div>
-        <div class="profile-form-actions">
-          <button class="profile-save-btn" type="submit">保存资料</button>
-          <span class="profile-save-msg" id="profile-save-msg" aria-live="polite"></span>
+        <div class="profile-fields">
+          <div class="profile-field">
+            <label for="profile-name-input">我的网名</label>
+            <input id="profile-name-input" type="text" maxlength="20" placeholder="给自己起个好听的网名">
+          </div>
+          <div class="profile-field">
+            <label for="profile-bio-input">个性签名</label>
+            <textarea id="profile-bio-input" rows="2" maxlength="60" placeholder="写一句今天的干饭宣言吧"></textarea>
+          </div>
+          <div class="profile-form-actions">
+            <span class="profile-save-msg" id="profile-save-msg" aria-live="polite"></span>
+            <button class="profile-save-btn" type="submit">保存资料</button>
+          </div>
         </div>
       </form>
       <div class="profile-tabs" role="tablist" aria-label="个人菜单分类">
@@ -1744,40 +1889,62 @@
         <button class="profile-tab" id="tab-liked" type="button" role="tab" aria-selected="false" data-tab="liked">♥ 我的点赞 (<span id="count-liked">0</span>)</button>
       </div>
       <div class="profile-list" id="profile-list"></div>
+      <p class="profile-total" id="profile-total"></p>
+      <div class="profile-foot">
+        <span>档案状态：资料与收藏仅保存在本机浏览器 (LocalStorage)</span>
+        <span>FRONTIER DOSSIER</span>
+      </div>
     </div>
   </div>
 
   <div class="music-widget" id="music-widget" aria-label="音乐播放系统">
-    <div class="music-panel" id="music-panel" hidden>
-      <div class="music-panel-head">
-        <div style="min-width:0;flex:1;">
-          <div class="music-now" id="music-now">午后食光 · 钢琴轻曲</div>
-          <div class="music-sub" id="music-sub">内置轻音乐 · 已暂停</div>
+    <div class="music-panel" id="music-panel" data-source="local" hidden>
+      <div class="music-drawer" id="music-drawer">
+        <div class="music-local-wrap" id="music-local-wrap">
+          <p class="music-drawer-head">营地播放列表</p>
+          <div class="music-playlist" id="music-playlist"></div>
+          <label class="music-upload-label">
+            <span>+ 添加本地音乐 (MP3/WAV)</span>
+            <input id="music-upload" type="file" accept="audio/*" multiple hidden>
+          </label>
+        </div>
+        <div class="music-apple-wrap" id="music-apple-wrap" hidden>
+          <iframe class="music-apple-frame" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/cn/playlist/%E5%96%9C%E7%88%B1%E6%AD%8C%E6%9B%B2/pl.u-DpUa98Rvk6" title="Apple Music 喜爱歌曲歌单"></iframe>
+        </div>
+      </div>
+      <div class="music-bar">
+        <div class="music-id">
+          <span class="music-disc" aria-hidden="true"></span>
+          <div class="music-meta">
+            <div class="music-eyebrow">Campfire Gramophone<em>营地留声机</em></div>
+            <div class="music-now" id="music-now">午后食光 · 钢琴轻曲</div>
+            <div class="music-sub" id="music-sub">内置轻音乐 · 已暂停</div>
+          </div>
+        </div>
+        <div class="music-transport">
+          <div class="music-controls">
+            <button class="music-btn" id="music-prev" type="button" aria-label="上一首">⏮</button>
+            <button class="music-btn is-primary" id="music-toggle" type="button" aria-label="播放或暂停">▶</button>
+            <button class="music-btn" id="music-next" type="button" aria-label="下一首">⏭</button>
+          </div>
+          <div class="music-progress-row">
+            <span id="music-time-current">--:--</span>
+            <input class="music-range" id="music-progress" type="range" min="0" max="100" step="0.1" value="0" disabled aria-label="播放进度" title="仅本地音频支持拖动进度；内置轻音乐为循环合成播放">
+            <span id="music-time-total">--:--</span>
+          </div>
+        </div>
+        <div class="music-aside">
+          <div class="music-volume-row">
+            <span>音量</span>
+            <input class="music-range" id="music-volume" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="音量调节">
+          </div>
+          <div class="music-mode-tabs" role="tablist" aria-label="音乐来源">
+            <button class="music-mode-tab" id="music-tab-local" type="button" role="tab" aria-selected="true">内置 / 本地</button>
+            <button class="music-mode-tab" id="music-tab-apple" type="button" role="tab" aria-selected="false">Apple Music</button>
+          </div>
+          <button class="music-list-toggle" id="music-list-toggle" type="button" aria-expanded="false" aria-controls="music-drawer">☰ 曲库 <small>(<span id="music-track-count">3</span>)</small></button>
         </div>
         <button class="profile-close" id="music-close" type="button" aria-label="收起音乐面板">×</button>
-      </div>
-      <div class="music-mode-tabs" role="tablist" aria-label="音乐来源">
-        <button class="music-mode-tab" id="music-tab-local" type="button" role="tab" aria-selected="true">内置 / 本地</button>
-        <button class="music-mode-tab" id="music-tab-apple" type="button" role="tab" aria-selected="false">Apple Music</button>
-      </div>
-      <div class="music-local-wrap" id="music-local-wrap">
-        <div class="music-controls">
-          <button class="music-btn" id="music-prev" type="button" aria-label="上一首">⏮</button>
-          <button class="music-btn is-primary" id="music-toggle" type="button" aria-label="播放或暂停">▶</button>
-          <button class="music-btn" id="music-next" type="button" aria-label="下一首">⏭</button>
-        </div>
-        <div class="music-volume-row" style="margin-top:10px;">
-          <span>音量</span>
-          <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="音量调节">
-        </div>
-        <div class="music-playlist" id="music-playlist" style="margin-top:10px;"></div>
-        <label class="music-upload-label" style="margin-top:10px;width:100%;box-sizing:border-box;">
-          <span>+ 添加本地音乐 (MP3/WAV)</span>
-          <input id="music-upload" type="file" accept="audio/*" multiple hidden>
-        </label>
-      </div>
-      <div class="music-apple-wrap" id="music-apple-wrap" hidden>
-        <iframe class="music-apple-frame" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/cn/playlist/%E5%96%9C%E7%88%B1%E6%AD%8C%E6%9B%B2/pl.u-DpUa98Rvk6" title="Apple Music 喜爱歌曲歌单"></iframe>
       </div>
     </div>
     <button class="music-fab" id="music-fab" type="button" aria-expanded="false" aria-controls="music-panel">
@@ -2076,7 +2243,7 @@
       porkCutlet: { file: "pork-cutlet.jpeg", subject: "猪肉切片菜", photographer: "Gerald Jake Abangan", url: "https://www.pexels.com/photo/fried-pork-slices-and-egg-for-breakfast-2689421/", position: "center 58%" },
       porkStirFry: { file: "pork-stir-fry.jpeg", subject: "猪肉炒菜", photographer: "Gu Ko", url: "https://www.pexels.com/photo/delicious-asian-stir-fry-with-pork-and-vegetables-37297739/", position: "center 50%" },
       beef: { file: "beef-stir-fry.jpeg", subject: "牛肉炒菜", photographer: "DΛVΞ GΛRCIΛ", url: "https://www.pexels.com/photo/delicious-chinese-stir-fry-with-colorful-vegetables-37743318/", position: "center 50%" },
-      lamb: { file: "lamb.jpeg", subject: "烤羊排", photographer: "Saveurs Secretes", url: "https://www.pexels.com/photo/grilled-meat-with-vegetables-5410460/", position: "center 50%" },
+      lamb: { file: "lamb.jpeg", subject: "烤羊排", photographer: "Saveurs Secretes", url: "https://www.pexels.com/photo/grilled-meat-with-vegetables-5410460/", position: "center 44%" },
       chicken: { file: "chicken.jpeg", subject: "中式鸡肉菜", photographer: "Yang Hao", url: "https://www.pexels.com/photo/close-up-of-soup-10692530/", position: "center 53%" },
       friedChicken: { file: "fried-chicken.jpeg", subject: "香辣炸鸡", photographer: "jianwei zhu", url: "https://www.pexels.com/photo/deep-fried-chicken-with-sauce-8463449/", position: "center 50%" },
       duck: { file: "duck.jpeg", subject: "烤鸭", photographer: "Nadin Sh", url: "https://www.pexels.com/photo/delicious-roast-duck-with-vegetables-on-plate-36061359/", position: "center 50%" },
@@ -2102,7 +2269,7 @@
       tofuSoup: { file: "tofu-soup.jpeg", subject: "豆腐菌菇汤", photographer: "Fernando Hung", url: "https://www.pexels.com/photo/delicious-chinese-soup-with-mushrooms-and-tofu-28996106/", position: "center 50%" },
       tangyuan: { file: "tangyuan-real.jpg", subject: "汤圆", photographer: "GT#4 - thank you for your support", url: "https://commons.wikimedia.org/wiki/File:Transparent_tangyuan_(glutinous_rice_balls,_汤圆)_-_Flickr_-_GeorgeTan%5E4_-_Thanks_for_your_support.jpg", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "Wikimedia Commons", modified: "已缩放", position: "center 50%" },
       shrimp: { file: "shrimp.jpeg", subject: "鲜虾菜", photographer: "Ruandom Zhong", url: "https://www.pexels.com/photo/a-close-up-shot-of-a-delicious-shrimp-dish-5858115/", position: "center 50%" },
-      shellfish: { file: "clams.jpeg", subject: "蒜蓉贝类", photographer: "Kantharos Sangsuwan", url: "https://www.pexels.com/photo/a-delicious-clam-topped-with-fried-garlic-on-a-white-dish-plate-6383812/", position: "center 50%" },
+      shellfish: { file: "clams.jpeg", subject: "蒜蓉贝类", photographer: "Kantharos Sangsuwan", url: "https://www.pexels.com/photo/a-delicious-clam-topped-with-fried-garlic-on-a-white-dish-plate-6383812/", position: "center 34%" },
       eel: { file: "eel.jpeg", subject: "鳗鱼饭", photographer: "FOX ^.ᆽ.^= ∫", url: "https://www.pexels.com/photo/delicious-eel-bowl-with-rice-and-seaweed-37290960/", position: "center 50%" },
       salmon: { file: "salmon-rice.jpeg", subject: "三文鱼饭", photographer: "Gu Ko", url: "https://www.pexels.com/photo/salmon-and-rice-bowl-with-fresh-cilantro-37332351/", position: "center 50%" },
       fishFillet: { file: "fish-bowl.jpeg", subject: "鱼片汤菜", photographer: "奥尼尔 孙", url: "https://www.pexels.com/photo/cooked-food-on-a-bowl-2365949/", position: "center 50%" },
@@ -2123,7 +2290,7 @@
       porridge: { file: "congee.jpeg", subject: "中式粥", photographer: "ivi nnnnnn", url: "https://www.pexels.com/photo/delicious-asian-congee-breakfast-with-tea-set-36340265/", position: "center 72%" },
       snack: { file: "dumplings.jpeg", subject: "中式点心", photographer: "Anush Gorak", url: "https://www.pexels.com/photo/dumplings-in-bowl-1431306/", position: "center 52%" },
       baozi: { file: "baozi.jpeg", subject: "蒸包子", photographer: "Sự Minh", url: "https://www.pexels.com/photo/baozi-boiled-in-pot-17317227/", position: "center 50%" },
-      pastry: { file: "meat-pie.jpeg", subject: "中式肉饼", photographer: "3 Change C.C.", url: "https://www.pexels.com/photo/authentic-chinese-meat-pie-in-hand-33921268/", position: "center 50%" },
+      pastry: { file: "meat-pie.jpeg", subject: "中式肉饼", photographer: "3 Change C.C.", url: "https://www.pexels.com/photo/authentic-chinese-meat-pie-in-hand-33921268/", position: "center 68%" },
       dessert: { file: "tangyuan-real.jpg", subject: "汤圆", photographer: "GT#4 - thank you for your support", url: "https://commons.wikimedia.org/wiki/File:Transparent_tangyuan_(glutinous_rice_balls,_汤圆)_-_Flickr_-_GeorgeTan%5E4_-_Thanks_for_your_support.jpg", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "Wikimedia Commons", modified: "已缩放", position: "center 50%" }
     };
 
@@ -2180,6 +2347,24 @@
 
       // Prefer the actual dish or main ingredient over its broad recipe category.
       if (EXACT_DISH_PHOTOS[dish.id]) photoKey = EXACT_DISH_PHOTOS[dish.id];
+      else if (/炒粉|炒米粉/.test(name)) photoKey = "riceVermicelli";
+      else if (/台式卤肉饭/.test(name)) photoKey = "lurouFan";
+      else if (/梅菜扣肉|梅干扣肉/.test(name)) photoKey = "meiganKourou";
+      else if (/红烧牛肉面/.test(name)) photoKey = "twBeefNoodle";
+      else if (/牛肉拉面|兰州牛肉面/.test(name)) photoKey = "beefNoodleSoup";
+      else if (/白切鸡|海南鸡/.test(name)) photoKey = "whiteCutChicken";
+      else if (/豉汁.*排骨|蒸排骨/.test(name)) photoKey = "blackBeanRibs";
+      else if (/麻辣香锅/.test(name)) photoKey = "malatang";
+      else if (/汤圆/.test(name)) photoKey = "tangyuan";
+      else if (/佛跳墙|四神汤/.test(name)) photoKey = "crockSoup";
+      else if (/鱼丸汤/.test(name)) photoKey = "gongwan";
+      else if (/馄饨面|酸汤水饺/.test(name)) photoKey = "wontonSoup";
+      else if (/番茄鸡蛋|番茄炒蛋/.test(name)) photoKey = "egg";
+      else if (/鱼香豆腐/.test(name)) photoKey = "tofu";
+      else if (/蛋包饭/.test(name)) photoKey = "rice";
+      else if (/宫保鸡丁/.test(name)) photoKey = "chicken";
+      else if (/香菇滑鸡|照烧鸡腿/.test(name)) photoKey = "braisedChicken";
+      else if (/小炒黄牛肉|黑椒牛柳|泡椒牛肉/.test(name)) photoKey = "beef";
       else if (isNoodleDish && /汤|米线|云吞|拉面|粉|沙茶面|牛肉面|片儿川|担仔面|面线/.test(name)) photoKey = "noodleSoup";
       else if (isNoodleDish) photoKey = "noodles";
       else if (/汤包|小笼/.test(name)) photoKey = "baozi";
@@ -2202,9 +2387,7 @@
       else if (/鸭|鹅/.test(name)) photoKey = "duck";
       else if (/羊肉抓饭/.test(name)) photoKey = "riceBowl";
       else if (/羊肉|羊排/.test(name)) photoKey = "lamb";
-      else if (/佛跳墙/.test(name)) photoKey = "soup";
       else if (/鸡/.test(name) && /炸|辣子|盐酥|鸡米花|鸡翅|鸡排/.test(name)) photoKey = "friedChicken";
-      else if (/蒸排骨/.test(name)) photoKey = "blackBeanRibs";
       else if (/叉烧|排骨|大排|猪排|五香卷|荔枝肉|红糟/.test(name)) photoKey = "porkCutlet";
       else if (dish.category === "pork" && /红烧肉|东坡肉|卤肉|卤猪脚|扣肉/.test(name)) photoKey = "pork";
       else if (dish.category === "pork") photoKey = "porkStirFry";
@@ -2774,6 +2957,8 @@
     const countLiked = $("count-liked");
     const tabFavorites = $("tab-favorites");
     const tabLiked = $("tab-liked");
+    const profileTotal = $("profile-total");
+    const profileGoWheel = $("profile-go-wheel");
     let activeProfileTab = "favorites";
 
     let pendingAvatar = null;
@@ -2822,20 +3007,46 @@
         return null;
       }).filter(Boolean);
 
+      const tabName = activeProfileTab === "favorites" ? "收藏" : "点赞";
+      if (profileTotal) profileTotal.textContent = dishes.length ? `共 ${dishes.length} 道营地${tabName}菜谱` : "";
+
       if (!dishes.length) {
-        profileList.innerHTML = `<div class="profile-empty">${activeProfileTab === "favorites" ? "还没有收藏任何菜品，去转盘抽一道喜欢的菜吧～" : "还没有点赞任何菜品，去给喜欢的菜点个赞吧～"}</div>`;
+        profileList.innerHTML = `<div class="profile-empty">${activeProfileTab === "favorites" ? "还没有收藏任何菜品，去转盘抽一道喜欢的菜吧～" : "还没有点赞任何菜品，去给喜欢的菜点个赞吧～"}<button class="profile-link" type="button" data-go-wheel>去转盘抽一道 →</button></div>`;
         return;
       }
 
-      profileList.innerHTML = dishes.map(({ dish, mode }) => `
-        <div class="profile-item">
-          <div class="profile-item-main">
-            <button class="profile-item-title" type="button" data-open-id="${escapeHTML(dish.id)}" data-open-mode="${escapeHTML(mode)}">${escapeHTML(dish.name)}</button>
-            <span class="profile-item-meta">${mode === "home" ? "在家做" : "点外卖"} · ${escapeHTML(dish.region || "家常")} · ${escapeHTML(dish.spiceLabel || "适中")}</span>
+      const trashIcon = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 7l-.87 12.14A2 2 0 0 1 16.14 21H7.86a2 2 0 0 1-2-1.86L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16"></path></svg>';
+      const cards = dishes.map(({ dish, mode }) => {
+        const spiceTone = Number(dish.spice) > 0 ? "is-spice" : "is-mild";
+        const desc = dish.description ? `<p class="profile-item-desc">${escapeHTML(dish.description)}</p>` : "";
+        const meta = [mode === "home" ? "在家做" : "点外卖", dish.time].filter(Boolean).map((s) => escapeHTML(s)).join(" · ");
+        const removeLabel = `${activeProfileTab === "favorites" ? "取消收藏" : "取消点赞"}：${dish.name}`;
+        return `
+        <article class="profile-item">
+          <div class="profile-item-top">
+            <div class="profile-item-tags">
+              <span class="profile-tag">${escapeHTML(dish.region || "家常")}</span>
+              <span class="profile-tag ${spiceTone}">${escapeHTML(dish.spiceLabel || "适中")}</span>
+            </div>
+            <button class="profile-item-remove" type="button" data-remove-id="${escapeHTML(dish.id)}" aria-label="${escapeHTML(removeLabel)}" title="${escapeHTML(removeLabel)}">${trashIcon}</button>
           </div>
-          <button class="profile-item-remove" type="button" data-remove-id="${escapeHTML(dish.id)}">${activeProfileTab === "favorites" ? "取消收藏" : "取消点赞"}</button>
-        </div>
-      `).join("");
+          <div>
+            <h3 class="profile-item-name"><button class="profile-item-title" type="button" data-open-id="${escapeHTML(dish.id)}" data-open-mode="${escapeHTML(mode)}">${escapeHTML(dish.name)}</button></h3>
+            ${desc}
+          </div>
+          <div class="profile-item-foot">
+            <span class="profile-item-meta">${meta}</span>
+            <button class="profile-item-open" type="button" data-open-id="${escapeHTML(dish.id)}" data-open-mode="${escapeHTML(mode)}">查看菜谱 →</button>
+          </div>
+        </article>`;
+      }).join("");
+      const addSlot = `
+        <button class="profile-add-slot" type="button" data-go-wheel>
+          <span class="profile-add-plus" aria-hidden="true">+</span>
+          <strong>去转盘抽新菜</strong>
+          <small>抽中后点「收藏」即可加入这里</small>
+        </button>`;
+      profileList.innerHTML = cards + addSlot;
     };
 
     const openProfileModal = () => {
@@ -2853,8 +3064,17 @@
       if (profileModal) profileModal.hidden = true;
     };
 
+    const goToWheel = () => {
+      closeProfileModal();
+      const wheel = $("wheel-area");
+      if (wheel) wheel.scrollIntoView({ block: "center" });
+      const spinBtn = $("randomize");
+      if (spinBtn) spinBtn.focus({ preventScroll: true });
+    };
+
     if (profileTrigger) profileTrigger.addEventListener("click", openProfileModal);
     if (profileClose) profileClose.addEventListener("click", closeProfileModal);
+    if (profileGoWheel) profileGoWheel.addEventListener("click", goToWheel);
     if (profileModal) {
       profileModal.addEventListener("click", (e) => {
         if (e.target === profileModal) closeProfileModal();
@@ -2926,6 +3146,10 @@
 
     if (profileList) {
       profileList.addEventListener("click", (e) => {
+        if (e.target.closest("[data-go-wheel]")) {
+          goToWheel();
+          return;
+        }
         const openBtn = e.target.closest("[data-open-id]");
         if (openBtn) {
           const id = openBtn.dataset.openId;
@@ -2971,6 +3195,11 @@
     const musicTabApple = $("music-tab-apple");
     const musicLocalWrap = $("music-local-wrap");
     const musicAppleWrap = $("music-apple-wrap");
+    const musicListToggle = $("music-list-toggle");
+    const musicTrackCount = $("music-track-count");
+    const musicProgress = $("music-progress");
+    const musicTimeCurrent = $("music-time-current");
+    const musicTimeTotal = $("music-time-total");
 
     const tracks = [
       { id: "builtin-1", title: "午后食光 · 钢琴轻曲", type: "synth", notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23], tempo: 650, wave: "sine" },
@@ -3150,7 +3379,39 @@
       synthEnergy = 0.85;
     };
 
+    const fmtTime = (s) => (Number.isFinite(s) && s >= 0 ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "--:--");
+
+    // 给 range 滑块写入已填充比例（--p），用于黄铜渐变轨道
+    const syncRange = (el) => {
+      if (!el) return;
+      const min = Number(el.min) || 0;
+      const max = Number(el.max) || 100;
+      const pct = max > min ? ((Number(el.value) - min) / (max - min)) * 100 : 0;
+      el.style.setProperty("--p", `${Math.min(100, Math.max(0, pct))}%`);
+    };
+
+    // 进度条仅对本地音频文件生效；内置合成与 Apple Music 保持禁用
+    const syncProgress = () => {
+      if (!musicProgress) return;
+      const track = tracks[currentTrackIndex];
+      const seekable = !isAppleTabActive && !!track && track.type === "file" && Number.isFinite(audioEl.duration) && audioEl.duration > 0;
+      musicProgress.disabled = !seekable;
+      musicProgress.max = seekable ? String(audioEl.duration) : "100";
+      musicProgress.value = seekable ? String(audioEl.currentTime) : "0";
+      syncRange(musicProgress);
+      if (musicTimeCurrent) musicTimeCurrent.textContent = seekable ? fmtTime(audioEl.currentTime) : "--:--";
+      if (musicTimeTotal) musicTimeTotal.textContent = seekable ? fmtTime(audioEl.duration) : "--:--";
+    };
+
+    // 控制台展开/曲库抽屉变化时，同步页面底部留白，避免遮挡页脚
+    const syncDockSpace = () => {
+      const open = !!musicPanel && !musicPanel.hidden;
+      document.body.classList.toggle("has-music-dock", open);
+      document.documentElement.style.setProperty("--music-dock-h", open ? `${musicPanel.offsetHeight}px` : "0px");
+    };
+
     const renderPlaylist = () => {
+      if (musicTrackCount) musicTrackCount.textContent = String(tracks.length);
       if (!musicPlaylist) return;
       musicPlaylist.innerHTML = tracks.map((t, idx) => `
         <button class="music-track" type="button" data-track-idx="${idx}" aria-current="${idx === currentTrackIndex}">
@@ -3167,6 +3428,10 @@
         ? "Apple Music · 频谱与奶蛙律动中"
         : (track ? `${track.type === "synth" ? "内置轻音乐" : "本地音频"} · ${isPlayingMusic ? "正在播放" : "已暂停"}` : "");
       if (musicToggle) musicToggle.textContent = isPlayingMusic ? "⏸" : "▶";
+      if (musicPanel) {
+        musicPanel.dataset.source = isAppleTabActive ? "apple" : "local";
+        musicPanel.classList.toggle("is-playing", isPlayingMusic);
+      }
       const visualActive = isPlayingMusic || isAppleTabActive;
       if (musicDot) musicDot.classList.toggle("is-playing", visualActive);
       if (bgCanvas) bgCanvas.classList.toggle("is-active", visualActive);
@@ -3179,6 +3444,7 @@
       }
       if (visualActive && !bgRaf) drawMusicBg();
       renderPlaylist();
+      syncProgress();
     };
 
     const playCurrentTrack = () => {
@@ -3240,12 +3506,15 @@
         const willOpen = musicPanel.hidden;
         musicPanel.hidden = !willOpen;
         musicFab.setAttribute("aria-expanded", String(willOpen));
+        syncDockSpace();
       });
     }
     if (musicClose && musicPanel && musicFab) {
       musicClose.addEventListener("click", () => {
         musicPanel.hidden = true;
         musicFab.setAttribute("aria-expanded", "false");
+        syncDockSpace();
+        musicFab.focus({ preventScroll: true });
       });
     }
     if (musicToggle) {
@@ -3267,8 +3536,10 @@
       });
     }
     if (musicVolume) {
+      syncRange(musicVolume);
       musicVolume.addEventListener("input", () => {
         audioEl.volume = getVolume();
+        syncRange(musicVolume);
       });
     }
     if (musicPlaylist) {
@@ -3297,6 +3568,23 @@
         musicUpload.value = "";
       });
     }
+    ["timeupdate", "loadedmetadata", "durationchange", "emptied"].forEach((evt) => audioEl.addEventListener(evt, syncProgress));
+    if (musicProgress) {
+      musicProgress.addEventListener("input", () => {
+        if (musicProgress.disabled) return;
+        audioEl.currentTime = Number(musicProgress.value);
+        syncProgress();
+      });
+    }
+    if (musicListToggle && musicPanel) {
+      musicListToggle.addEventListener("click", () => {
+        const open = !musicPanel.classList.contains("is-drawer-open");
+        musicPanel.classList.toggle("is-drawer-open", open);
+        musicListToggle.setAttribute("aria-expanded", String(open));
+        syncDockSpace();
+      });
+    }
+    if (window.ResizeObserver && musicPanel) new ResizeObserver(syncDockSpace).observe(musicPanel);
     updateMusicUI();
   })();
   </script>
